@@ -15,7 +15,7 @@ export interface MenuItem {
 export let globalMenuItems: MenuItem[] = [];
 
 // Filter option displayed at top of menu
-const FILTER_COURSES = ['All', 'starter', 'Main Cours', 'Dessert'];
+const FILTER_COURSES = ['All', 'Starter', 'Main Course', 'Dessert'];
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -32,7 +32,7 @@ export default function HomeScreen() {
   useEffect(() => {
     if (params.name && params.id) {
       const incomingId = params.id as string;
-      const incomingDish: MenuItems = {
+      const incomingDish: MenuItem = {
         id: incomingId,
         name: params.name as string,
         description: params.description as string,
@@ -41,7 +41,7 @@ export default function HomeScreen() {
       };
 
       // Checks if the dish alreaddy exists in the menu/array
-      const existingIndex = globalMenuItems.findIndex((item) => item.id === incomingId);   
+      const existingIndex = globalMenuItems.findIndex((item) => item.id === incomingId);
 
       if (existingIndex !== -1) {
         // if in menu overwrites existing dish price
@@ -52,10 +52,10 @@ export default function HomeScreen() {
       }
 
       // Triggers a refesh so the flatlist
-      setMenuItems([...flobalMenuItems]);
+      setMenuItems([...globalMenuItems]);
     }
   }, [params.id, params.name, params.description, params.course, params.price]);
-  
+
   // Prompt for confirming before removing a dish
   const handleDeleteDish = (id: string, dishName: string) => {
     Alert.alert(
@@ -65,11 +65,11 @@ export default function HomeScreen() {
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Delete',
-          style: 'desctructive',
+          style: 'destructive',
           onPress: () => {
             // Keeps all dishes except the deleted item/id
-            globalMenuItems = globalMenuItems.fliter((item) => item.id !== id);
-            setMenuItems([..globalMenuItems]);
+            globalMenuItems = globalMenuItems.filter((item) => item.id !== id);
+            setMenuItems([...globalMenuItems]);
           },
         },
       ]
@@ -78,7 +78,7 @@ export default function HomeScreen() {
 
   // Navigate to add dish screen so form pre-fills
   const handleEditDish = (item: MenuItem) => {
-    router.pish({
+    router.push({
       pathname: '/add-dish',
       params: {
         id: item.id,
@@ -99,9 +99,9 @@ export default function HomeScreen() {
   // Filters menuItems
   const filteredItems = menuItems.filter((item) => {
     // Checks if dish-name contains the search text 
-    const matchesName = item.name.toLowerCse().includes(searchQuery.toLowerCase());
+    const matchesName = item.name.toLowerCase().includes(searchQuery.toLowerCase());
     // Checks if 'All' is selected 
-    const matchesCourse = selctedCourse === 'All' || item.course === selectedCourse;
+    const matchesCourse = selectedCourse === 'All' || item.course === selectedCourse;
     return matchesName && matchesCourse;
   });
 
@@ -117,19 +117,19 @@ export default function HomeScreen() {
         <TouchableOpacity
           style={[styles.Button, styles.addDishButton]}
           onPress={() => router.push('/add-dish')}
-          >
-            Text style={styles.ButtonText}>Add New Dish</Text>
-          </TouchableOpacity>
-            
-          <TouchableOpacity
-            style={[styles.Button, styles.statisticsButton]}
-            onPress={() => router.push('/statistics')}
-          >
-            <Text style={styles.buttonText}>Menu Statistics</Text>
-          </TouchableOpacity>
-        </View>
+        >
+          <Text style={styles.ButtonText}>Add New Dish</Text>
+        </TouchableOpacity>
 
-{/* Search Bar & Conditional Clear Button */}
+        <TouchableOpacity
+          style={[styles.Button, styles.statisticsButton]}
+          onPress={() => router.push('/statistics')}
+        >
+          <Text style={styles.ButtonText}>Menu Statistics</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Search Bar & Conditional Clear Button */}
       <View style={styles.searchRow}>
         <TextInput
           style={styles.searchInput}
@@ -233,11 +233,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#222',
   },
-  buttonRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 15,
-  },
   Button: {
     padding: 12,
     borderRadius: 10,
@@ -305,13 +300,13 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   filterTextActive: {
-    collor: '#fff',
+    color: '#fff',
   },
   subHeading: {
     fontSize: 17,
     fontWeight: 'bold',
     marginBottom: 10,
-    collor: '#222',    
+    color: '#222',
   },
   emptyText: {
     fontStyle: 'italic',
@@ -320,7 +315,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   emptyFilterBox: {
-    alighnItems: 'center',
+    alignItems: 'center',
     marginTop: 20,
   },
   resetButton: {
@@ -389,7 +384,7 @@ const styles = StyleSheet.create({
   },
   cardBtnText: {
     color: '#fff',
-    fontWeigth: 'bold',
+    fontWeight: 'bold',
     fontSize: 13,
   },
 });

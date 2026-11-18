@@ -19,12 +19,12 @@ export default function AddDishScreen() {
   //stating variables for error messagess..
   const [error, setError] = useState('');
 
-  useEffect(() +> {
+  useEffect(() => {
     if (params.id) {
       setName((params.name as string) || '');
-      setdescription((params.description as string) || '');
-      setprice((params.price as string) || '');
-      setcourse((params.course as string) || '');
+      setDescription((params.description as string) || '');
+      setPrice((params.price as string) || '');
+      setCourse((params.course as string) || '');
     }
   }, [params.id]);
 
@@ -48,7 +48,7 @@ export default function AddDishScreen() {
       isEditing ? '"${name.trim()}" has been updated!' : '"${name.trim()}" has been added to the menu!',
       [
         {
-          text: 'OK'.
+          text: 'OK',
           onPress: () => {
             router.push({
               pathname: '/',
@@ -65,75 +65,75 @@ export default function AddDishScreen() {
         },
       ]
     );
-};
+  };
 
-return (
-  <ScrollView contentContainerStyle={styles.container}>
-    <Text style={styles.title}>{isEditing ? 'Edit Menu Item' : 'Add New Menu'}</Text>
+  return (
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.title}>{isEditing ? 'Edit Menu Item' : 'Add New Menu'}</Text>
 
-    {error ? <Text style={styles.errorText}>{error}</Text> : null}
+      {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
-    <Text style={styles.label}>Dish Name</Text>
-    <TextInput
-      style={styles.input}
-      placeholder="e.g., Garlic Butter Steak..."
-      value={name}
-      onChangeText={setName}
-    />
-
-    <Text style={styles.label}>Description</Text>
-    <TextInput
-      style={[styles.input, styles.textArea]}
-      placeholder="e.g., Tender ribeye steak grilled to perfection basted in garlic butter..."
-      value={description}
-      onChangeText={setDescription}
-      multiline
-      numberOfLines={4}
-    />
-
-    <View style={styles.row}>
-
-    <Text style={styles.label}>Select Course</Text>
-    <View style={styles.courseRow}>
-      {COURSES.map((item) => (
-        <TouchableOpacity
-        key={item}
-        style={[styles.courseChip, course === item && styles.courseChipActive]}
-        onPress={() => setCourse(item)}
-        >
-          <Text style={[styles.courseChipText, course === item && styles.courseChipTextActive]}>
-            {item}
-          </Text>
-          </TouchableOpacity>
-      ))}
-      </View>
-
-    <Text style={styles.label}>Price (R)</Text>
-    <TextInput
+      <Text style={styles.label}>Dish Name</Text>
+      <TextInput
         style={styles.input}
-        placeholder="e.g., 150..."
-        value={price}
-        onChangeText={setPrice}
-        keyboardType="numeric"
+        placeholder="e.g., Garlic Butter Steak..."
+        value={name}
+        onChangeText={setName}
       />
 
-    </View>
-    <View style={styles.row}>
-      {/* Add and Cancel Buttons */}
-      <TouchableOpacity style={[styles.actionButton, styles.cancelButton]} onPress={() => router.back()}>
-        <Text style={styles.buttonText}>Cancel</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={[styles.actionButton, styles.submitButton]} onPress={handleAddDish}>
-        <Text style={styles.buttonText}>{isEditing ? 'Update Dish' : 'Save Dish'}</Text>
-      </TouchableOpacity>
-    </View>
+      <Text style={styles.label}>Description</Text>
+      <TextInput
+        style={[styles.input, styles.textArea]}
+        placeholder="e.g., Tender ribeye steak grilled to perfection basted in garlic butter..."
+        value={description}
+        onChangeText={setDescription}
+        multiline
+        numberOfLines={4}
+      />
 
-    {/* Bottom home Nav Button */}
-    <TouchableOpacity style={styles.homeButton} onPress={() => router.push('/')}>
-      <Text style={styles.homeButtonText}>Home</Text>
-    </TouchableOpacity>
-  </ScrollView>
-);
+      <View style={styles.row}>
+
+        <Text style={styles.label}>Select Course</Text>
+        <View style={styles.courseRow}>
+          {COURSES.map((item) => (
+            <TouchableOpacity
+              key={item}
+              style={[styles.courseChip, course === item && styles.courseChipActive]}
+              onPress={() => setCourse(item)}
+            >
+              <Text style={[styles.courseChipText, course === item && styles.courseChipTextActive]}>
+                {item}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <Text style={styles.label}>Price (R)</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="e.g., 150..."
+          value={price}
+          onChangeText={setPrice}
+          keyboardType="numeric"
+        />
+
+      </View>
+      <View style={styles.row}>
+        {/* Add and Cancel Buttons */}
+        <TouchableOpacity style={[styles.actionButton, styles.cancelButton]} onPress={() => router.back()}>
+          <Text style={styles.buttonText}>Cancel</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.actionButton, styles.submitButton]} onPress={handleAddDish}>
+          <Text style={styles.buttonText}>{isEditing ? 'Update Dish' : 'Save Dish'}</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Bottom home Nav Button */}
+      <TouchableOpacity style={styles.homeButton} onPress={() => router.push('/')}>
+        <Text style={styles.homeButtonText}>Home</Text>
+      </TouchableOpacity>
+    </ScrollView>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -203,6 +203,9 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: 'bold',
     color: '#333',
+  },
+  courseChipTextActive: {
+    color: '#ffffff',
   },
   actionButton: {
     width: '48%',
