@@ -1,11 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TextInput, Alert, TouchableOpacity, ScrollView } from 'react-native';
-import { useRouter } from 'expo-router';
-import { HeaderTitle } from 'expo-router/build/react-navigation';
+import { useRouter, useLocalSearchParams } from 'expo-router';
+
+const COURSES = ['Starter', 'Main Course', 'Dessert'];
 
 export default function AddDishScreen() {
   //stating variable for form inputs
   const router = useRouter();
+  const params = useLocalSearchParams();
+
+  // Checking if user is in the deiting mode
+  const isEditing = Boolean(params.id);
+
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
@@ -13,11 +19,22 @@ export default function AddDishScreen() {
   //stating variables for error messagess..
   const [error, setError] = useState('');
 
+  useEffect(() +> {
+    if (params.id) {
+      setName((params.name as string) || '');
+      setdescription((params.description as string) || '');
+      setprice((params.price as string) || '');
+      setcourse((params.course as string) || '');
+    }
+  }, [params.id]);
+
   const handleAddDish = () => {
     if (!name.trim() || !description.trim() || !course.trim() || !price.trim()) {
       setError('Please fill in all fields before adding the dish.')
       return;
     }
+
+    setError('';)
 
     setError('');
 
