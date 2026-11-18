@@ -32,7 +32,7 @@ export default function StatisticsScreen() {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Menu Statistics</Text>
 
-      {/* Top Summary Card showing Total Items and Overall Average Price */}
+      {/* Top summary card */}
       <View style={styles.summaryCard}>
         <View style={styles.statBox}>
           <Text style={styles.statLabel}>Total Menu Items</Text>
@@ -47,7 +47,7 @@ export default function StatisticsScreen() {
         </View>
       </View>
 
-      {/* Per-Course Breakdown Section */}
+      {/* Per course breakdown section */}
       <Text style={styles.subHeading}>Breakdown by Course</Text>
 
       {/* Starters Card */}
@@ -59,7 +59,7 @@ export default function StatisticsScreen() {
         <Text style={styles.courseAvg}>Average Price: R{starterStats.avg}</Text>
       </View>
 
-      {/* Main Courses Card */}
+      {/* Main courses card */}
       <View style={styles.courseCard}>
         <View style={styles.courseRow}>
           <Text style={styles.courseTitle}>Main Courses</Text>
@@ -68,7 +68,7 @@ export default function StatisticsScreen() {
         <Text style={styles.courseAvg}>Average Price: R{mainStats.avg}</Text>
       </View>
 
-      {/* Desserts Card */}
+      {/* Desserts card */}
       <View style={styles.courseCard}>
         <View style={styles.courseRow}>
           <Text style={styles.courseTitle}>Desserts</Text>
@@ -77,7 +77,7 @@ export default function StatisticsScreen() {
         <Text style={styles.courseAvg}>Average Price: R{dessertStats.avg}</Text>
       </View>
 
-      {/* Back Navigation Button */}
+      {/* Back navigation button */}
       <TouchableOpacity style={styles.homeButton} onPress={() => router.back()}>
         <Text style={styles.homeButtonText}>Back to Menu</Text>
       </TouchableOpacity>
@@ -85,3 +85,100 @@ export default function StatisticsScreen() {
   );
 }
 
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: 1,
+    padding: 20,
+    backgroundColor: '#98949498',
+    paddingTop: 50,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    textAlign: 'center',
+    color: '#222',
+  },
+  summaryCard: {
+    flexDirection: 'row',
+    backgroundColor: '#f9f9f9',
+    borderRadius: 12,
+    padding: 20,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    alignItems: 'center',
+  },
+  statBox: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  divider: {
+    width: 1,
+    height: '80%',
+    backgroundColor: '#ddd',
+  },
+  statLabel: {
+    fontSize: 13,
+    color: '#555',
+    marginBottom: 6,
+    textAlign: 'center',
+  },
+  statValue: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#385a77',
+  },
+  statValuePrice: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#28a745',
+  },
+  subHeading: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 12,
+    color: '#222',
+  },
+  courseCard: {
+    backgroundColor: '#f9f9f9',
+    borderRadius: 10,
+    padding: 15,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  courseRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  courseTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#222',
+  },
+  courseCount: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#3d78b7',
+  },
+  courseAvg: {
+    fontSize: 14,
+    color: '#555',
+  },
+  homeButton: {
+    marginTop: 20,
+    paddingVertical: 14,
+    borderRadius: 25,
+    backgroundColor: '#3d5f83',
+    alignItems: 'center',
+    alignSelf: 'center',
+    width: 200,
+  },
+  homeButtonText: {
+    fontWeight: 'bold',
+    color: '#ffffff',
+    fontSize: 15,
+  },
+});
