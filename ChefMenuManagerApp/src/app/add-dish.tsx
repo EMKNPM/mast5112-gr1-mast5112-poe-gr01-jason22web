@@ -138,25 +138,71 @@ return (
 
 const styles = StyleSheet.create({
   container: {
-    flexGrow: 1, padding: 20, backgroundColor: '#98949498',
-    paddingTop: 40,
+    flexGrow: 1,
+    padding: 20,
+    backgroundColor: '#98949498',
+    paddingTop: 45,
   },
   row: {
-    flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15,
-    width: '100%'
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+    marginTop: 5,
+    width: '100%',
   },
   title: {
-    fontSize: 22, fontWeight: 'bold', marginBottom: 20,
-    textAlign: 'center', color: '#222'
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    textAlign: 'center',
+    color: '#222',
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#222',
+    marginBottom: 6,
+    marginLeft: 8,
   },
   input: {
-    paddingHorizontal: 20, paddingVertical: 12,
-    borderRadius: 25, width: '100%', borderWidth: 1, borderColor: '#ccc',
-    marginBottom: 15, fontSize: 16, backgroundColor: '#f9f9f9'
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    borderRadius: 20,
+    width: '100%',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    marginBottom: 15,
+    fontSize: 16,
+    backgroundColor: '#f9f9f9',
   },
   textArea: {
-    height: 100, textAlignVertical: 'top', borderRadius: 20,
+    height: 100,
+    textAlignVertical: 'top',
     paddingTop: 12
+  },
+  courseRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+  },
+  courseChip: {
+    flex: 1,
+    paddingVertical: 10,
+    marginHorizontal: 3,
+    borderRadius: 20,
+    backgroundColor: '#f9f9f9',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    alignItems: 'center',
+  },
+  courseChipActive: {
+    backgroundColor: '#3d78b7',
+    borderRadius: '#3d78b7',
+  },
+  courseChipText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#333',
   },
   inputSecondary: {
     width: '48%', marginBottom: 0,
