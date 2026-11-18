@@ -33,29 +33,47 @@ export default function AddDishScreen() {
       setError('Please fill in all fields before adding the dish.')
       return;
     }
-
-    setError('';)
+    const numericPrice = parseFloat(price);
+    if (isNaN(numericPrice) || numericPrice <= 0) {
+      setError('Please enter a price greater than 0.');
+      return;
+    }
 
     setError('');
 
-    //Clear previos error
-    router.push({
-      pathname: '/',
-      params: {
-      id: Date.now().toString(),
-      name,
-      description,
-      course,
-      price,
-    },
-  });
+    const dishId = isEditing ? (params.id as string) : Date.now().toString();
+
+    Alert.alert(
+      'success',
+      isEditing ? '"${name.trim()}" has been updated!' : '"${name.trim()}" has been added to the menu!',
+      [
+        {
+          text: 'OK'.
+          onPress: () => {
+            router.push({
+              pathname: '/',
+              params: {
+                id: dishId,
+                name: name.trim(),
+                description: description.trim(),
+                course,
+                price: numericPrice.toFixed(2),
+                action: isEditing ? 'update' : 'add',
+              },
+            });
+          },
+        },
+      ]
+    );
 };
+
 return (
   <ScrollView contentContainerStyle={styles.container}>
-    <Text style={styles.title}>Add New Menu Item</Text>
+    <Text style={styles.title}>{isEditing ? 'Edit Menu Item' : 'Add New Menu'}</Text>
 
     {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
+    <Text style={styles.label}>Dish Name</Text>
     <TextInput
       style={styles.input}
       placeholder="e.g., Garlic Butter Steak..."
@@ -63,6 +81,7 @@ return (
       onChangeText={setName}
     />
 
+    <Text style={styles.label}>Description</Text>
     <TextInput
       style={[styles.input, styles.textArea]}
       placeholder="e.g., Tender ribeye steak grilled to perfection basted in garlic butter..."
@@ -74,20 +93,30 @@ return (
 
     <View style={styles.row}>
 
-      <TextInput
-        style={[styles.input, styles.inputSecondary]}
-        placeholder="e.g., Starter, Main, Dessert..."
-        value={course}
-        onChangeText={setCourse}
-      />
+    <Text style={styles.label}>Select Course</Text>
+    <View style={styles.courseRow}>
+      {COURSES.map((item) => (
+        <TouchableOpacity
+        key={item}
+        style={[styles.courseChip, course === item && styles.courseChipActive]}
+        onPress={() => setCourse(item)}
+        >
+          <Text style={[styles.courseChipText, course === item && styles.courseChipTextActive]}>
+            {item}
+          </Text>
+          </TouchableOpacity>
+      ))}
+      </View>
 
-      <TextInput
-        style={[styles.input, styles.inputSecondary]}
+    <Text style={styles.label}>Price (R)</Text>
+    <TextInput
+        style={styles.input}
         placeholder="e.g., 150..."
         value={price}
         onChangeText={setPrice}
         keyboardType="numeric"
       />
+
     </View>
     <View style={styles.row}>
       {/* Add and Cancel Buttons */}
@@ -95,18 +124,14 @@ return (
         <Text style={styles.buttonText}>Cancel</Text>
       </TouchableOpacity>
       <TouchableOpacity style={[styles.actionButton, styles.submitButton]} onPress={handleAddDish}>
-        <Text style={styles.buttonText}>Save Dish</Text>
+        <Text style={styles.buttonText}>{isEditing ? 'Update Dish' : 'Save Dish'}</Text>
       </TouchableOpacity>
-      {/* Bottom home Nav Button */}
     </View>
 
+    {/* Bottom home Nav Button */}
     <TouchableOpacity style={styles.homeButton} onPress={() => router.push('/')}>
       <Text style={styles.homeButtonText}>Home</Text>
     </TouchableOpacity>
-
-
-
-
   </ScrollView>
 );
 }
@@ -114,15 +139,15 @@ return (
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1, padding: 20, backgroundColor: '#98949498',
-    paddingTop: 40, alignItems: 'center'
+    paddingTop: 40,
   },
   row: {
     flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15,
     width: '100%'
   },
   title: {
-    fontSize: 20, fontWeight: 'bold', marginBottom: 20,
-    textAlign: 'center', color: '#333'
+    fontSize: 22, fontWeight: 'bold', marginBottom: 20,
+    textAlign: 'center', color: '#222'
   },
   input: {
     paddingHorizontal: 20, paddingVertical: 12,
