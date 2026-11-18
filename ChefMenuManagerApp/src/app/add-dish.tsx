@@ -1,22 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, TextInput, Alert, TouchableOpacity, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, TextInput, Alert, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 
 const COURSES = ['Starter', 'Main Course', 'Dessert'];
 
 export default function AddDishScreen() {
-  //stating variable for form inputs
   const router = useRouter();
   const params = useLocalSearchParams();
 
-  // Checking if user is in the deiting mode
+  // Check if user is in editing mode
   const isEditing = Boolean(params.id);
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
-  const [course, setCourse] = useState('');
-  //stating variables for error messagess..
+  const [course, setCourse] = useState('Starter');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -24,15 +22,16 @@ export default function AddDishScreen() {
       setName((params.name as string) || '');
       setDescription((params.description as string) || '');
       setPrice((params.price as string) || '');
-      setCourse((params.course as string) || '');
+      setCourse((params.course as string) || 'Starter');
     }
   }, [params.id]);
 
   const handleAddDish = () => {
     if (!name.trim() || !description.trim() || !course.trim() || !price.trim()) {
-      setError('Please fill in all fields before adding the dish.')
+      setError('Please fill in all fields before adding the dish.');
       return;
     }
+
     const numericPrice = parseFloat(price);
     if (isNaN(numericPrice) || numericPrice <= 0) {
       setError('Please enter a price greater than 0.');
@@ -42,34 +41,36 @@ export default function AddDishScreen() {
     setError('');
 
     const dishId = isEditing ? (params.id as string) : Date.now().toString();
+    const successMessage = isEditing
+      ? `"${name.trim()}" has been updated!`
+      : `"${name.trim()}" has been added to the menu!`;
 
-    Alert.alert(
-      'success',
-      isEditing ? '"${name.trim()}" has been updated!' : '"${name.trim()}" has been added to the menu!',
-      [
-        {
-          text: 'OK',
-          onPress: () => {
-            router.push({
-              pathname: '/',
-              params: {
-                id: dishId,
-                name: name.trim(),
-                description: description.trim(),
-                course,
-                price: numericPrice.toFixed(2),
-                action: isEditing ? 'update' : 'add',
-              },
-            });
-          },
+    const navigateHome = () => {
+      router.push({
+        pathname: '/',
+        params: {
+          id: dishId,
+          name: name.trim(),
+          description: description.trim(),
+          course,
+          price: numericPrice.toFixed(2),
+          action: isEditing ? 'update' : 'add',
         },
-      ]
-    );
+      });
+    };
+
+    // Alert.alert blocks navigation so handle web vs mobile cleanly
+    if (Platform.OS === 'web') {
+      window.alert(successMessage);
+      navigateHome();
+    } else {
+      Alert.alert('Success', successMessage, [{ text: 'OK', onPress: navigateHome }]);
+    }
   };
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>{isEditing ? 'Edit Menu Item' : 'Add New Menu'}</Text>
+      <Text style={styles.title}>{isEditing ? 'Edit Menu Item' : 'Add New Menu Item'}</Text>
 
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
@@ -91,35 +92,31 @@ export default function AddDishScreen() {
         numberOfLines={4}
       />
 
-      <View style={styles.row}>
-
-        <Text style={styles.label}>Select Course</Text>
-        <View style={styles.courseRow}>
-          {COURSES.map((item) => (
-            <TouchableOpacity
-              key={item}
-              style={[styles.courseChip, course === item && styles.courseChipActive]}
-              onPress={() => setCourse(item)}
-            >
-              <Text style={[styles.courseChipText, course === item && styles.courseChipTextActive]}>
-                {item}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        <Text style={styles.label}>Price (R)</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="e.g., 150..."
-          value={price}
-          onChangeText={setPrice}
-          keyboardType="numeric"
-        />
-
+      <Text style={styles.label}>Select Course</Text>
+      <View style={styles.courseRow}>
+        {COURSES.map((item) => (
+          <TouchableOpacity
+            key={item}
+            style={[styles.courseChip, course === item && styles.courseChipActive]}
+            onPress={() => setCourse(item)}
+          >
+            <Text style={[styles.courseChipText, course === item && styles.courseChipTextActive]}>
+              {item}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
+
+      <Text style={styles.label}>Price (R)</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="e.g., 150..."
+        value={price}
+        onChangeText={setPrice}
+        keyboardType="numeric"
+      />
+
       <View style={styles.row}>
-        {/* Add and Cancel Buttons */}
         <TouchableOpacity style={[styles.actionButton, styles.cancelButton]} onPress={() => router.back()}>
           <Text style={styles.buttonText}>Cancel</Text>
         </TouchableOpacity>
@@ -128,7 +125,6 @@ export default function AddDishScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Bottom home Nav Button */}
       <TouchableOpacity style={styles.homeButton} onPress={() => router.push('/')}>
         <Text style={styles.homeButtonText}>Home</Text>
       </TouchableOpacity>
@@ -178,7 +174,7 @@ const styles = StyleSheet.create({
   textArea: {
     height: 100,
     textAlignVertical: 'top',
-    paddingTop: 12
+    paddingTop: 12,
   },
   courseRow: {
     flexDirection: 'row',
@@ -197,7 +193,7 @@ const styles = StyleSheet.create({
   },
   courseChipActive: {
     backgroundColor: '#3d78b7',
-    borderRadius: '#3d78b7',
+    borderColor: '#3d78b7',
   },
   courseChipText: {
     fontSize: 13,
@@ -226,6 +222,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: '#b00020',
+    backgroundColor: '#fdecea',
     marginBottom: 15,
     borderRadius: 10,
     padding: 10,
