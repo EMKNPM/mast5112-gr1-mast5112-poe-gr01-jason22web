@@ -1,4 +1,11 @@
-<img width="1002" height="1011" alt="image" src="https://github.com/user-attachments/assets/d73ba4ce-7a3b-4b68-b098-200c1e9a0ebe" /># Chef's Menu Manager App
+## Name: **Jason Lewis**
+## Student Number: **ST10507997**
+## Group: **Group 1**
+
+<img width="1917" height="1093" alt="Screenshot 2026-11-18 224640" src="https://github.com/user-attachments/assets/02b4538d-c748-47a1-b570-db33d4ec59f7" />
+<img width="1917" height="1088" alt="Screenshot 2026-11-18 224654" src="https://github.com/user-attachments/assets/9f9f8bf0-54dc-4093-aa12-1e2597161ebf" />
+<img width="1917" height="1082" alt="Screenshot 2026-11-18 224645" src="https://github.com/user-attachments/assets/8c052abf-6f12-4351-9f99-67869048d4b1" />
+
 
 A mobile menu management application built with React Native, Expo, and TypeScript. Designed for chefs and kitchen managers to create, organize, filter, edit, and analyze restaurant menu items across courses.
 
