@@ -204,34 +204,45 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
   },
-  inputSecondary: {
-    width: '48%', marginBottom: 0,
-  },
   actionButton: {
-    width: '48%', alignItems: 'center', padding: 14,
-    borderRadius: 25, borderWidth: 1, borderColor: '#ccc',
-    backgroundColor: '#e6e6e6'
+    width: '48%',
+    alignItems: 'center',
+    padding: 14,
+    borderRadius: 25,
   },
   cancelButton: {
-    backgroundColor: '#ba7d7d',
+    backgroundColor: '#a53232',
   },
   submitButton: {
-    backgroundColor: '#79ad74'
+    backgroundColor: '#469c3f',
   },
   buttonText: {
-    fontSize: 15, color: '#ffffff', fontWeight: 'bold'
+    fontSize: 15,
+    color: '#ffffff',
+    fontWeight: 'bold',
   },
   errorText: {
-    color: 'red', marginBottom: 15, textAlign: 'center',
-    fontWeight: 'bold'
+    color: '#b00020',
+    marginBottom: 15,
+    borderRadius: 10,
+    padding: 10,
+    textAlign: 'center',
+    fontWeight: 'bold',
   },
   homeButtonText: {
-    fontWeight: 'bold', color: '#ffffff', fontSize: 15
+    fontWeight: 'bold',
+    color: '#ffffff',
+    fontSize: 15,
   },
   homeButton: {
-    marginTop: 10, paddingVertical: 12, paddingHorizontal: 40,
-    borderRadius: 25, borderWidth: 1, borderColor: '#aaa',
-    backgroundColor: '#3d5f83', alignItems: 'center',
-    alignSelf: 'center', width: 160,
+    marginTop: 5,
+    paddingVertical: 12,
+    paddingHorizontal: 40,
+    borderRadius: 25,
+    borderWidth: 1,
+    backgroundColor: '#346daa',
+    alignItems: 'center',
+    alignSelf: 'center',
+    width: 160,
   },
 });
