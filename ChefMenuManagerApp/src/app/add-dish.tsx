@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { globalMenuItems } from './index';
 import { StyleSheet, Text, View, TextInput, Alert, TouchableOpacity, ScrollView, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 
@@ -36,6 +37,17 @@ export default function AddDishScreen() {
     if (isNaN(numericPrice) || numericPrice <= 0) {
       setError('Please enter a price greater than 0.');
       return;
+    }
+
+    // Prevents adding a duplicate dish name when creating a new dish
+    if (!isEditing) {
+      const isDuplicate = globalMenuItems.some(
+        (item) => item.name.trim().toLowerCase() === name.trim().toLowerCase()
+      );
+      if (isDuplicate) {
+        setError(`"${name.trim()}" is already on the menu.`);
+        return;
+      }
     }
 
     setError('');

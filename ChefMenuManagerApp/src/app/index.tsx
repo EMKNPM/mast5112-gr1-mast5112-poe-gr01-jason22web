@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput, Alert } from 'react-native';
+import { StyleSheet, Text, View, FlatList, TouchableOpacity, TextInput, Alert, Platform } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 
 // Typescript defining the structure of the menu items
@@ -58,22 +58,25 @@ export default function HomeScreen() {
 
   // Prompt for confirming before removing a dish
   const handleDeleteDish = (id: string, dishName: string) => {
-    Alert.alert(
-      'Delete Dish',
-      'Are you sure you want to delete "${dishName}"?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            // Keeps all dishes except the deleted item/id
-            globalMenuItems = globalMenuItems.filter((item) => item.id !== id);
-            setMenuItems([...globalMenuItems]);
-          },
-        },
-      ]
-    );
+    const deleteItem = () => {
+      globalMenuItems = globalMenuItems.filter((item) => item.id !== id);
+      setMenuItems([...globalMenuItems]);
+    };
+
+    if (Platform.OS === 'web') {
+      if (window.confirm(`Are you sure you want to delete "${dishName}"?`)) {
+        deleteItem();
+      }
+    } else {
+      Alert.alert(
+        'Delete Dish',
+        `Are you sure you want to delete "${dishName}"?`,
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { text: 'Delete', style: 'destructive', onPress: deleteItem },
+        ]
+      );
+    }
   };
 
   // Navigate to add dish screen so form pre-fills
